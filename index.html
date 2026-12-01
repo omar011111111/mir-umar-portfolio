@@ -1,0 +1,523 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Mir Umar — Web Developer creating thoughtful, modern experiences for the web.">
+  <title>Mir Umar — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <section class="house-experience" id="house-experience" aria-label="Interactive Mir Umar portfolio house" hidden>
+    <canvas class="house-canvas" id="house-canvas" aria-hidden="true"></canvas>
+    <div class="house-loading" data-house-loading role="status"><span class="house-loader-mark">MU</span><span>Building your experience</span><i></i></div>
+    <div class="house-vignette" aria-hidden="true"></div>
+
+    <div class="house-welcome" data-house-welcome>
+      <p class="house-eyebrow"><span></span> A portfolio beyond the screen</p>
+      <h1>WELCOME TO<br><span>MY WORLD</span></h1>
+      <p class="house-owner">MIR UMAR <span>·</span> WEB DEVELOPER</p>
+      <button class="house-primary-action" type="button" data-enter-house>Enter my world <span aria-hidden="true">↗</span></button>
+      <button class="house-skip-action" type="button" data-skip-house>Skip to portfolio</button>
+      <span class="house-scroll-hint" aria-hidden="true">A small world built with curiosity</span>
+    </div>
+
+    <header class="house-hud" data-house-hud hidden>
+      <a class="house-wordmark" href="#home" data-skip-house aria-label="Skip interactive house and go to the portfolio">MIR UMAR<span>.</span></a>
+      <p class="house-location"><span></span> Main hallway</p>
+      <button class="house-skip-pill" type="button" data-skip-house>View classic portfolio <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <div class="house-instructions" data-house-instructions hidden>
+      <span class="house-instruction-orb" aria-hidden="true">✦</span>
+      <span>Choose a door to explore</span>
+    </div>
+
+    <nav class="house-door-nav" data-house-door-nav aria-label="Portfolio rooms" hidden>
+      <button type="button" data-room="about">About me</button>
+      <button type="button" data-room="education">Education</button>
+      <button type="button" data-room="skills">Skills</button>
+      <button type="button" data-room="projects">Projects</button>
+      <button type="button" data-room="experience">Experience</button>
+      <button type="button" data-room="certifications">Certificates</button>
+      <button type="button" data-room="contact">Contact</button>
+    </nav>
+
+    <aside class="house-room-panel" data-house-room-panel aria-labelledby="house-room-title" tabindex="-1" hidden>
+      <div class="house-room-topline"><span data-house-room-index>01 / 07</span><button type="button" data-back-hall aria-label="Back to hallway">×</button></div>
+      <p class="house-eyebrow"><span></span> A room in my world</p>
+      <h2 id="house-room-title" data-house-room-title tabindex="-1">About me</h2>
+      <div class="house-room-content" data-house-room-content></div>
+      <div class="house-room-actions">
+        <button class="house-primary-action" type="button" data-view-section>View full section <span aria-hidden="true">↗</span></button>
+        <button class="house-back-action" type="button" data-back-hall>← Back to hall</button>
+      </div>
+    </aside>
+  </section>
+  <p class="house-fallback" data-house-fallback role="status" hidden>The 3D experience is unavailable in this browser. The full portfolio is ready below.</p>
+  <div class="page-loader" role="status" aria-label="Loading Mir Umar portfolio">
+    <span class="loader-mark">MIR <span>UMAR</span></span>
+    <span class="loader-caption">Preparing your experience</span>
+    <span class="loader-track" aria-hidden="true"><span></span></span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="ambient-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ambient ambient--purple" aria-hidden="true"></div>
+  <div class="ambient ambient--blue" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Mir Umar, home">mir<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <a class="nav-link is-active" href="#home" aria-current="page">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#education">Education</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#certifications">Certifications</a>
+      <a class="nav-link" href="https://github.com/omar011111111" target="_blank" rel="noopener noreferrer">Work</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="mailto:mirumar467@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Available for opportunities</p>
+        <h1 id="intro-title">Hi, I’m Mir Umar.</h1>
+        <p class="role-line" aria-label="Web Developer, Python Programmer, IT Professional"><span class="role-prefix">I’m a</span> <span class="role-rotator" aria-hidden="true"><span>Web Developer</span><span>Python Programmer</span><span>IT Professional</span></span></p>
+        <p class="intro-text">I am an Information Technology postgraduate passionate about web development, programming and creating meaningful digital experiences. I enjoy turning ideas into practical applications and continuously improving my technical skills through hands-on projects.</p>
+        <div class="intro-actions">
+          <a class="button button--primary" href="https://github.com/omar011111111" target="_blank" rel="noopener noreferrer">Explore my projects <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#about">About me <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="social-links" aria-label="Contact and social links">
+          <a class="social-link" href="https://github.com/omar011111111" target="_blank" rel="noopener noreferrer" aria-label="Mir Umar on GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg><span>GitHub</span>
+          </a>
+          <a class="social-link" href="mailto:mirumar467@gmail.com" aria-label="Email Mir Umar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.5h16.5c.97 0 1.75.78 1.75 1.75v9.5c0 .97-.78 1.75-1.75 1.75H3.75C2.78 18.5 2 17.72 2 16.75v-9.5C2 6.28 2.78 5.5 3.75 5.5Zm-.3 2.1 8.55 6.07 8.55-6.07"/></svg><span>Email</span>
+          </a>
+        </div>
+      </div>
+      <figure class="portrait-frame">
+        <div class="portrait-glow" aria-hidden="true"></div>
+        <img class="portrait-image" src="./assets/profile.png" alt="Portrait of Mir Umar" width="673" height="863" fetchpriority="high">
+        <figcaption class="portrait-caption"><span class="caption-dot" aria-hidden="true"></span> Mir Umar <span>·</span> Web Developer</figcaption>
+      </figure>
+    </section>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="about-shell">
+        <header class="about-heading reveal">
+          <p class="section-kicker"><span></span> About me</p>
+          <h2 id="about-title">More About Me</h2>
+          <p class="about-summary">Curious by nature. Building with purpose.</p>
+        </header>
+
+        <div class="about-overview">
+          <div class="about-copy reveal">
+            <p>I'm Mir Umar, an Information Technology postgraduate and aspiring Web Developer from Kupwara, Jammu &amp; Kashmir, India.</p>
+            <p>I have a strong interest in web development, programming and creating practical digital solutions. My academic journey in Information Technology has helped me develop a foundation in programming, databases and software concepts.</p>
+            <p>I enjoy building projects that solve real-world problems and creating interactive digital experiences. My projects include KaamBolo, an online worker booking platform, Penalty Master, an interactive penalty shootout game, and a Cryptography project focused on encryption and decryption.</p>
+            <p>I'm continuously learning, improving my technical abilities and working towards growing as a professional Web Developer.</p>
+          </div>
+          <div class="code-art reveal" aria-hidden="true">
+            <div class="code-window">
+              <div class="code-window-bar"><span></span><span></span><span></span><i>building.js</i></div>
+              <div class="code-lines">
+                <span class="code-line"><b>01</b><i><em>const</em> curiosity = <strong>true</strong>;</i></span>
+                <span class="code-line"><b>02</b><i><em>const</em> ideas = <strong>[]</strong>;</i></span>
+                <span class="code-line"><b>03</b><i></i></span>
+                <span class="code-line"><b>04</b><i><em>function</em> <u>build</u>(idea) {</i></span>
+                <span class="code-line"><b>05</b><i>&nbsp;&nbsp;ideas.push(idea);</i></span>
+                <span class="code-line"><b>06</b><i>&nbsp;&nbsp;<em>return</em> <strong>meaningful</strong>;</i></span>
+                <span class="code-line"><b>07</b><i>}</i></span>
+                <span class="code-cursor"></span>
+              </div>
+            </div>
+            <span class="code-orbit code-orbit--one"></span>
+            <span class="code-orbit code-orbit--two"></span>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <article class="about-card reveal">
+            <span class="card-index">01</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 20v-3h4v3"/></svg></span>
+            <h3>My Background</h3>
+            <p>Information Technology postgraduate with a BSc IT and MSc IT background.</p>
+          </article>
+          <article class="about-card reveal">
+            <span class="card-index">02</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg></span>
+            <h3>My Interest</h3>
+            <p>Web development, programming, interactive applications and technology.</p>
+          </article>
+          <article class="about-card reveal">
+            <span class="card-index">03</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>
+            <h3>My Approach</h3>
+            <p>Learning by building projects, solving problems and improving through practice.</p>
+          </article>
+          <article class="about-card reveal">
+            <span class="card-index">04</span>
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.8 8.7 21 9.6l-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>
+            <h3>My Goal</h3>
+            <p>To grow as a professional Web Developer and contribute to meaningful software projects.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="education-section" id="education" aria-labelledby="education-title">
+      <div class="education-shell">
+        <header class="education-heading reveal">
+          <p class="section-kicker"><span></span> Education</p>
+          <h2 id="education-title">My Academic Journey</h2>
+          <p class="education-intro">A foundation in Information Technology, built step by step.</p>
+        </header>
+
+        <div class="education-track">
+          <span class="timeline-line reveal" aria-hidden="true"></span>
+          <article class="education-card reveal">
+            <span class="education-marker" aria-hidden="true"></span>
+            <div class="education-card-top">
+              <span class="degree-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 2.6 8.5 2.6 12 0v-5M22 9v6"/></svg></span>
+              <span class="education-period">2020–2024</span>
+            </div>
+            <p class="degree-level">Bachelor’s degree <span>·</span> BSc IT</p>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p class="education-institution">NIELIT Srinagar</p>
+          </article>
+
+          <article class="education-card education-card--postgraduate reveal">
+            <span class="education-marker" aria-hidden="true"></span>
+            <div class="education-card-top">
+              <span class="degree-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 2.6 8.5 2.6 12 0v-5M22 9v6"/></svg></span>
+              <span class="education-period">2024–2026</span>
+            </div>
+            <p class="degree-level">Master’s degree <span>·</span> MSc IT</p>
+            <h3>Master of Science in Information Technology</h3>
+            <p class="education-institution">Islamic University of Science and Technology (IUST), Awantipora</p>
+            <p class="education-result"><span>CGPA</span> 7.87</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="skills-shell">
+        <header class="skills-heading reveal">
+          <p class="section-kicker"><span></span> Technical skills</p>
+          <h2 id="skills-title">The tools I work with</h2>
+          <p>Languages and technologies I use to build practical digital experiences.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card skill-card--python reveal">
+            <div class="skill-card-top">
+              <span class="skill-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M31 5C18 5 17 11 17 19v6h21v4H14C7 29 5 34 5 42s3 12 10 12h8v-9c0-7 5-12 12-12h13c7 0 11-4 11-11v-6C59 8 52 5 43 5H31Zm-4 7a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="M33 59c13 0 14-6 14-14v-6H26v-4h24c7 0 9-5 9-13S56 10 49 10h-8v9c0 7-5 12-12 12H16C9 31 5 35 5 42v6c0 8 6 11 15 11h13Zm4-7a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" opacity=".78"/></svg></span>
+              <span class="skill-number">01</span>
+            </div>
+            <h3>Python</h3>
+            <p>Programming language used for developing software and practical applications.</p>
+          </article>
+
+          <article class="skill-card skill-card--html reveal">
+            <div class="skill-card-top">
+              <span class="skill-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 5h48l-4.4 49L32 59 12.4 54 8 5Z"/><text class="logo-mark" x="32" y="47" text-anchor="middle">5</text></svg></span>
+              <span class="skill-number">02</span>
+            </div>
+            <h3>HTML</h3>
+            <p>Markup language for structuring web pages.</p>
+          </article>
+
+          <article class="skill-card skill-card--css reveal">
+            <div class="skill-card-top">
+              <span class="skill-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 5h48l-4.4 49L32 59 12.4 54 8 5Z"/><text class="logo-mark" x="32" y="47" text-anchor="middle">3</text></svg></span>
+              <span class="skill-number">03</span>
+            </div>
+            <h3>CSS</h3>
+            <p>Styling language for designing responsive and attractive websites.</p>
+          </article>
+
+          <article class="skill-card skill-card--javascript reveal">
+            <div class="skill-card-top">
+              <span class="skill-logo skill-logo--js" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="8"/><path d="M28 43c0 7-3 10-9 10-4 0-7-2-9-5l5-4c1 2 2 3 4 3s3-1 3-4V24h6v19Zm5 4 5-3c2 3 4 4 7 4 2 0 4-1 4-3 0-2-2-3-5-4l-2-.8c-5-2-8-4-8-9 0-6 4-9 11-9 5 0 8 2 11 6l-5 4c-1-2-3-3-6-3-2 0-3 1-3 2 0 2 1 2 5 4l2 .8c5 2 8 5 8 10 0 6-5 10-12 10-6 0-10-3-12-7Z"/></svg></span>
+              <span class="skill-number">04</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Programming language for interactive web experiences.</p>
+          </article>
+
+          <article class="skill-card skill-card--sql reveal">
+            <div class="skill-card-top">
+              <span class="skill-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="21" ry="8"/><path d="M11 14v13c0 4 9 8 21 8s21-4 21-8V14M11 27v13c0 4 9 8 21 8 4 0 7-.4 10-1.2M11 40v10c0 4 9 8 21 8 4 0 8-.5 11-1.5M52 34v17m0-17c-4 0-6 2-6 5s2 5 6 5 6 2 6 5-2 5-6 5m0-20v-3m0 26v-3"/></svg></span>
+              <span class="skill-number">05</span>
+            </div>
+            <h3>SQL</h3>
+            <p>Language for querying and managing relational databases.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+      <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="projects-shell">
+        <header class="projects-heading reveal">
+          <p class="section-kicker"><span></span> Selected work</p>
+          <h2 id="projects-title">Featured Projects</h2>
+          <p>Ideas shaped into practical and interactive digital work.</p>
+        </header>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-visual project-visual--kaambolo">
+              <img class="project-image" data-image-path="./assets/projects/kaambolo.png" alt="KaamBolo project preview" hidden>
+              <div class="project-placeholder" role="img" aria-label="KaamBolo preview image not added yet">
+                <span class="placeholder-mark placeholder-mark--service" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 20 24 8l16 12v20H8V20Z"/><path d="M18 40V27h12v13M5 20h38M14 20v-6m20 6v-6"/></svg></span>
+                <span>Project preview not added yet</span>
+              </div>
+              <span class="project-image-shade" aria-hidden="true"></span>
+              <span class="project-image-index" aria-hidden="true">01 / 03</span>
+            </div>
+            <div class="project-content">
+              <div class="project-meta"><span class="project-category">Web Development</span></div>
+              <h3>KaamBolo</h3>
+              <p>KaamBolo is an online worker booking platform designed to connect customers with skilled workers for different services.</p>
+              <button class="project-details" type="button" aria-haspopup="dialog" aria-controls="project-dialog" data-project-details>
+                Project details <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual project-visual--penalty">
+              <img class="project-image" data-image-path="./assets/projects/penalty-master.png" alt="Penalty Master project preview" hidden>
+              <div class="project-placeholder" role="img" aria-label="Penalty Master preview image not added yet">
+                <span class="placeholder-mark placeholder-mark--game" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 38V16a17 17 0 0 1 34 0v22M7 38h34M13 38V17a11 11 0 0 1 22 0v21M18 38V18a6 6 0 0 1 12 0v20"/><circle cx="24" cy="30" r="4"/></svg></span>
+                <span>Project preview not added yet</span>
+              </div>
+              <span class="project-image-shade" aria-hidden="true"></span>
+              <span class="project-image-index" aria-hidden="true">02 / 03</span>
+            </div>
+            <div class="project-content">
+              <div class="project-meta"><span class="project-category">Game Development</span></div>
+              <h3>Penalty Master</h3>
+              <p>Penalty Master is an interactive 3D penalty shootout game that brings a football gaming experience to the browser.</p>
+              <button class="project-details" type="button" aria-haspopup="dialog" aria-controls="project-dialog" data-project-details>
+                Project details <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-visual project-visual--cryptography">
+              <img class="project-image" data-image-path="./assets/projects/cryptography.png" alt="Cryptography project preview" hidden>
+              <div class="project-placeholder" role="img" aria-label="Cryptography preview image not added yet">
+                <span class="placeholder-mark placeholder-mark--cipher" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="5"/><path d="M15 20v-6a9 9 0 0 1 18 0v6M24 29v5m-6-18v4m12-4v4"/><circle cx="24" cy="30" r="2"/></svg></span>
+                <span>Project preview not added yet</span>
+              </div>
+              <span class="project-image-shade" aria-hidden="true"></span>
+              <span class="project-image-index" aria-hidden="true">03 / 03</span>
+            </div>
+            <div class="project-content">
+              <div class="project-meta"><span class="project-category">Information Security</span></div>
+              <h3>Cryptography</h3>
+              <p>A project focused on encryption and decryption, demonstrating cryptographic concepts and secure data transformation.</p>
+              <button class="project-details" type="button" aria-haspopup="dialog" aria-controls="project-dialog" data-project-details>
+                Project details <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="experience-shell">
+        <header class="experience-heading reveal">
+          <p class="section-kicker"><span></span> Work experience</p>
+          <h2 id="experience-title">Professional Experience</h2>
+          <p>Experience in an educational institute environment.</p>
+        </header>
+
+        <div class="experience-timeline">
+          <span class="experience-line reveal" aria-hidden="true"></span>
+          <article class="experience-card reveal">
+            <span class="experience-marker" aria-hidden="true"></span>
+            <div class="experience-card-heading">
+              <span class="experience-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="15" width="36" height="26" rx="4"/><path d="M17 15v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 25h36M20 25v4h8v-4"/></svg></span>
+              <div class="experience-title-group">
+                <p class="experience-position">Manager &amp; Teacher</p>
+                <h3 id="cybertec-title">Cybertec Institute</h3>
+              </div>
+              <span class="experience-label">Professional Experience</span>
+            </div>
+            <p class="experience-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Kupwara, Jammu &amp; Kashmir</p>
+            <p class="experience-description">Worked as a Manager and Teacher at Cybertec Institute, Kupwara, gaining professional experience in an educational institute environment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+<dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="project-dialog-shell">
+        <div class="project-dialog-top">
+          <p class="project-dialog-category" data-dialog-category></p>
+          <button class="project-dialog-close" type="button" aria-label="Close project details" data-close-project>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="project-dialog-layout">
+          <div class="project-dialog-media" data-dialog-media></div>
+          <div class="project-dialog-copy">
+            <p class="section-kicker"><span></span> Project details</p>
+            <h2 id="project-dialog-title" data-dialog-title></h2>
+            <p data-dialog-description></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <section class="certifications-section" id="certifications" aria-labelledby="certifications-title">
+      <div class="certifications-shell">
+        <header class="certifications-heading reveal">
+          <p class="section-kicker"><span></span> Certifications</p>
+          <h2 id="certifications-title">Courses &amp; Certificates</h2>
+          <p>Learning milestones and professional development.</p>
+        </header>
+
+        <article class="certificate-card reveal">
+          <div class="certificate-preview" data-certificate-preview>
+            <img class="certificate-thumbnail" data-certificate-thumbnail data-image-path="./assets/certificates/python-for-beginners.png" alt="Python for Beginners certificate awarded to Mir Umar Farooq by Helium" hidden>
+            <div class="certificate-placeholder" role="img" aria-label="Original certificate image not added yet">
+              <span class="certificate-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 6h18l7 7v17H12z"/><path d="M30 6v8h7M18 21h13M18 26h10"/><circle cx="31" cy="34" r="7"/><path d="m27.5 39.5-1 5 4.5-2.5 4.5 2.5-1-5"/></svg></span>
+              <span>Original certificate image not added yet</span>
+            </div>
+            <span class="certificate-preview-caption">Original certificate preview</span>
+          </div>
+          <div class="certificate-details">
+            <div class="certificate-issuer-row">
+              <span class="certificate-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h4"/><circle cx="17" cy="17" r="3.5"/><path d="m15.5 20 0 2 1.5-.8 1.5.8v-2"/></svg></span>
+              <span class="certificate-issuer">Issued by <strong>Helium</strong></span>
+            </div>
+            <h3>Python for Beginners</h3>
+            <p class="certificate-holder">Awarded to <strong>Mir Umar Farooq</strong></p>
+            <p class="certificate-date"><span>Completion date</span><time datetime="2026-11-10">10 November 2026</time></p>
+            <button class="certificate-view-button" type="button" aria-haspopup="dialog" aria-controls="certificate-viewer" data-view-certificate>
+              View Certificate <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <dialog class="certificate-viewer" id="certificate-viewer" aria-labelledby="certificate-viewer-title">
+      <div class="certificate-viewer-shell">
+        <header class="certificate-viewer-toolbar">
+          <div>
+            <p class="certificate-viewer-label">Certificate</p>
+            <h2 id="certificate-viewer-title">Python for Beginners</h2>
+          </div>
+          <div class="certificate-viewer-actions">
+            <button class="certificate-zoom-button" type="button" data-zoom-certificate aria-pressed="false" hidden>Zoom image</button>
+            <a class="certificate-open-image" data-open-certificate-image target="_blank" rel="noopener noreferrer" hidden>Open image in new tab <span aria-hidden="true">↗</span></a>
+            <button class="certificate-close-button" type="button" aria-label="Close certificate viewer" data-close-certificate>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="certificate-viewer-stage" data-certificate-stage>
+          <img class="certificate-full-image" data-certificate-full-image alt="Full Python for Beginners certificate awarded to Mir Umar Farooq" hidden>
+          <div class="certificate-viewer-placeholder">
+            <span class="certificate-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 6h18l7 7v17H12z"/><path d="M30 6v8h7M18 21h13M18 26h10"/><circle cx="31" cy="34" r="7"/><path d="m27.5 39.5-1 5 4.5-2.5 4.5 2.5-1-5"/></svg></span>
+            <span>The original certificate image will appear here when added to the project.</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-shell">
+        <header class="contact-heading reveal">
+          <p class="section-kicker"><span></span> Contact</p>
+          <h2 id="contact-title">Let's Work Together</h2>
+          <p>Have a project in mind or an opportunity to discuss? I'd love to hear from you.</p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-cards">
+            <article class="contact-card reveal">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <div class="contact-card-copy"><h3>Email</h3><a href="mailto:mirumar467@gmail.com">mirumar467@gmail.com</a></div>
+              <button class="copy-contact" type="button" data-copy-value="mirumar467@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-copy-feedback>Copy</span></button>
+            </article>
+            <article class="contact-card reveal">
+              <span class="contact-icon contact-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.5 1.5a15 15 0 0 0 5 5L16 12l5 2v3c0 2-2 4-4 4C9 20 4 15 3 7c0-2 2-4 4-4Z"/></svg></span>
+              <div class="contact-card-copy"><h3>Phone</h3><a href="tel:9149730840">9149730840</a></div>
+              <button class="copy-contact" type="button" data-copy-value="9149730840" aria-label="Copy phone number"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-copy-feedback>Copy</span></button>
+            </article>
+            <article class="contact-card reveal">
+              <span class="contact-icon contact-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div class="contact-card-copy"><h3>Location</h3><p>Kupwara, Jammu &amp; Kashmir, India</p></div>
+            </article>
+            <article class="contact-card reveal">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+              <div class="contact-card-copy"><h3>GitHub</h3><a href="https://github.com/omar011111111" target="_blank" rel="noopener noreferrer">github.com/omar011111111</a></div>
+              <span class="contact-external" aria-hidden="true">↗</span>
+            </article>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form">
+            <div class="contact-form-heading"><h3>Send a message</h3><p>This form is a frontend demo and does not send messages.</p></div>
+            <div class="contact-form-fields">
+              <div class="form-field"><label for="contact-name">Full Name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+              <div class="form-field"><label for="contact-email">Email Address</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+              <div class="form-field form-field--full"><label for="contact-subject">Subject</label><input id="contact-subject" name="subject" type="text" maxlength="120" required></div>
+              <div class="form-field form-field--full"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="5" maxlength="2000" required></textarea></div>
+            </div>
+            <button class="contact-submit" type="submit">Preview contact request <span aria-hidden="true">↗</span></button>
+            <div class="contact-form-result" id="contact-form-result" role="status" aria-live="polite" hidden>
+              <p>This form is a frontend demo and does not send messages. To contact Mir, use your email application.</p>
+              <a href="mailto:mirumar467@gmail.com">Email Mir Umar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+</main>
+  <footer class="site-footer reveal">
+    <div class="footer-shell">
+      <div class="footer-main">
+        <div class="footer-brand"><a href="#home" class="footer-wordmark">MIR UMAR</a><p>Web Developer</p></div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        </nav>
+        <a class="footer-github" href="https://github.com/omar011111111" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> Mir Umar</span><button class="back-to-top" type="button" data-back-to-top>Back to top <span aria-hidden="true">↑</span></button></div>
+    </div>
+  </footer>
+  <script type="module" src="./house-experience.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
